@@ -6146,6 +6146,11 @@ app.get('*', async (req, res) => {
       meta.description = 'Cập nhật diễn biến giá hồ tiêu hôm nay tại Đắk Lắk, Đắk Nông, Gia Lai, Bà Rịa - Vũng Tàu, Bình Phước và thị trường xuất khẩu thế giới mới nhất.';
       meta.image = `${baseUrl}/og-image.png?v=4`;
     }
+    else if (rawPath === '/orion') {
+      meta.title = 'Orion — Hệ điều hành doanh nghiệp trong kỷ nguyên AI | DakLak.today';
+      meta.description = 'Hệ sinh thái chuyển đổi số và tích hợp trí tuệ nhân tạo ORION AI của Công ty Cổ phần ADT Quốc Tế: AI Sales, Auto Marketing, AI Center và AI Management.';
+      meta.image = `${baseUrl}/og-image.png?v=4`;
+    }
     else if (rawPath === '/posts') {
       meta.title = 'Cơ hội giao thương & Tin tức — DakLak.today';
       meta.description = 'Cập nhật tin tức, cơ hội giao thương, danh mục kêu gọi đầu tư và tiềm năng phát triển tỉnh Đắk Lắk.';

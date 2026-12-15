@@ -370,13 +370,47 @@ export const Navbar = () => {
           border-bottom: 2px solid #D5A33F !important;
         }
 
-        /* Nút Sự kiện tách biệt với khung viền & icon lịch */
+        /* Nút Sự kiện & Orion tách biệt với khung viền & icon */
         .dnvn-events-nav-sep {
           display: inline-flex !important;
           align-items: center !important;
-          margin-left: 8px !important;
-          padding-left: 12px !important;
+          gap: 6px !important;
+          margin-left: 6px !important;
+          padding-left: 10px !important;
           border-left: 1px solid rgba(213, 163, 63, 0.28) !important;
+        }
+
+        .dnvn-orion-btn {
+          display: inline-flex !important;
+          align-items: center !important;
+          justify-content: center !important;
+          gap: 5px !important;
+          padding: 6px 11px !important;
+          border-radius: 999px !important;
+          border: 1px solid rgba(56, 189, 248, 0.6) !important;
+          background: rgba(14, 165, 233, 0.16) !important;
+          color: #7DD3FC !important;
+          font-size: 13px !important;
+          font-weight: 700 !important;
+          text-decoration: none !important;
+          white-space: nowrap !important;
+          transition: all 0.2s ease !important;
+          line-height: 1.2 !important;
+        }
+
+        .dnvn-orion-btn:hover {
+          background: rgba(14, 165, 233, 0.3) !important;
+          border-color: #7DD3FC !important;
+          color: #FFFFFF !important;
+          transform: translateY(-1px) !important;
+          box-shadow: 0 3px 10px rgba(56, 189, 248, 0.3) !important;
+        }
+
+        .dnvn-orion-btn.active {
+          background: linear-gradient(135deg, #0EA5E9 0%, #2563EB 100%) !important;
+          border-color: #7DD3FC !important;
+          color: #FFFFFF !important;
+          box-shadow: 0 3px 12px rgba(37, 99, 235, 0.45) !important;
         }
 
         .dnvn-events-btn {
@@ -713,7 +747,7 @@ export const Navbar = () => {
               );
             })}
 
-            {/* Nút Sự kiện tách biệt với khung viền & icon lịch trỏ đến /events */}
+            {/* Nút Sự kiện & Orion tách biệt với khung viền & icon */}
             <div className="dnvn-events-nav-sep">
               <Link
                 to="/events"
@@ -722,6 +756,14 @@ export const Navbar = () => {
               >
                 <i className="ti ti-calendar-event" style={{ fontSize: '15px' }} />
                 <span>{currentLang === 'en' ? 'Events' : 'Sự kiện'}</span>
+              </Link>
+              <Link
+                to="/orion"
+                className={`dnvn-orion-btn ${location.pathname.startsWith('/orion') ? 'active' : ''}`}
+                title="Orion — Hệ điều hành doanh nghiệp trong kỷ nguyên AI"
+              >
+                <i className="ti ti-cpu" style={{ fontSize: '15px' }} />
+                <span>Orion</span>
               </Link>
             </div>
           </nav>
@@ -1138,8 +1180,8 @@ export const Navbar = () => {
               );
             })}
 
-            {/* Mục Sự kiện trên Mobile */}
-            <div style={{ borderBottom: '1px solid rgba(255,255,255,0.06)', paddingBottom: '6px' }}>
+            {/* Mục Sự kiện & Orion trên Mobile */}
+            <div style={{ borderBottom: '1px solid rgba(255,255,255,0.06)', paddingBottom: '10px', display: 'flex', flexWrap: 'wrap', gap: '8px', marginTop: '4px' }}>
               <Link
                 to="/events"
                 onClick={() => setMobileMenuOpen(false)}
@@ -1154,12 +1196,31 @@ export const Navbar = () => {
                   padding: '6px 12px',
                   borderRadius: '8px',
                   border: '1px solid rgba(213, 163, 63, 0.45)',
-                  background: 'rgba(213, 163, 63, 0.12)',
-                  marginTop: '4px'
+                  background: 'rgba(213, 163, 63, 0.12)'
                 }}
               >
                 <i className="ti ti-calendar-event" style={{ fontSize: '15px' }} />
                 <span>{currentLang === 'en' ? 'Events' : 'Sự kiện'}</span>
+              </Link>
+              <Link
+                to="/orion"
+                onClick={() => setMobileMenuOpen(false)}
+                style={{
+                  color: '#7DD3FC',
+                  textDecoration: 'none',
+                  fontWeight: '700',
+                  fontSize: '13.5px',
+                  display: 'inline-flex',
+                  alignItems: 'center',
+                  gap: '7px',
+                  padding: '6px 12px',
+                  borderRadius: '8px',
+                  border: '1px solid rgba(56, 189, 248, 0.5)',
+                  background: 'rgba(14, 165, 233, 0.15)'
+                }}
+              >
+                <i className="ti ti-cpu" style={{ fontSize: '15px' }} />
+                <span>Orion</span>
               </Link>
             </div>
 

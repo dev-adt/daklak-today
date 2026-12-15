@@ -16,6 +16,7 @@ import Events from './pages/Events';
 import Members from './pages/Members';
 import CoffeePrice from './pages/CoffeePrice';
 import PepperPrice from './pages/PepperPrice';
+import Orion from './pages/Orion';
 import NotFound from './pages/NotFound';
 
 // Code-split Pages (Lazy loaded on demand to reduce initial JS payload by >60%)
@@ -99,6 +100,7 @@ function App() {
             <Route path="/posts/:id" element={<PostDetail />} />
             <Route path="/gia-ca-phe" element={<CoffeePrice />} />
             <Route path="/gia-ho-tieu" element={<PepperPrice />} />
+            <Route path="/orion" element={<Orion />} />
             <Route path="/events" element={<Events />} />
             <Route path="/events/:id" element={<Events />} />
             <Route path="/su-kien" element={<Events />} />
