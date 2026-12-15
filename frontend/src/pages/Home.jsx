@@ -133,6 +133,7 @@ const FEATURED_ENTERPRISES = [
       { label: 'Thành viên', labelEn: 'Subsidiaries', value: '06 Đơn vị' }
     ],
     logo: '/images/companies/minh-dang-group.jpg',
+    website: 'https://minhdang.today/',
     color: '#7A3E1D'
   },
   {
@@ -301,7 +302,7 @@ const FEATURED_ENTERPRISES = [
 
 // Danh sách logo đối tác (hiển thị 4 logo trên thanh lướt 1s vô hạn ở dưới cùng)
 const PARTNER_COMPANIES = [
-  { id: 1, name: 'Minh Đăng Group', logo: '/images/companies/minh-dang-group.jpg' },
+  { id: 1, name: 'Minh Đăng Group', logo: '/images/companies/minh-dang-group.jpg', website: 'https://minhdang.today/' },
   { id: 2, name: 'Eakar Vina', logo: '/images/companies/eakar-vina.jpg' },
   { id: 3, name: 'CTP Group (HNX: CTP)', logo: '/images/companies/ctp-group.png' },
   { id: 4, name: 'Bazan Heritage Coffee', logo: '/images/companies/bazan-coffee.jpg' },
@@ -2287,21 +2288,49 @@ export const Home = () => {
                     {/* Cột Trái: Thông tin chi tiết */}
                     <div className="daklak-enterprise-left">
                       <div className="daklak-enterprise-header-row">
-                        <div className="daklak-enterprise-logo-frame">
-                          <img
-                            src={enterprise.logo}
-                            alt={enterprise.name}
-                            className="daklak-enterprise-logo-img"
-                            onError={(e) => { e.target.style.display = 'none'; }}
-                          />
-                        </div>
+                        {enterprise.website ? (
+                          <a
+                            href={enterprise.website}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="daklak-enterprise-logo-frame"
+                            title={enterprise.name}
+                          >
+                            <img
+                              src={enterprise.logo}
+                              alt={enterprise.name}
+                              className="daklak-enterprise-logo-img"
+                              onError={(e) => { e.target.style.display = 'none'; }}
+                            />
+                          </a>
+                        ) : (
+                          <div className="daklak-enterprise-logo-frame">
+                            <img
+                              src={enterprise.logo}
+                              alt={enterprise.name}
+                              className="daklak-enterprise-logo-img"
+                              onError={(e) => { e.target.style.display = 'none'; }}
+                            />
+                          </div>
+                        )}
                         <div>
                           <span className="daklak-enterprise-role-badge">
                             <i className="ti ti-rosette-discount-check" />
                             {currentLang === 'en' ? enterprise.roleTagEn : enterprise.roleTag}
                           </span>
                           <h3 className="daklak-enterprise-name" style={{ marginTop: '6px' }}>
-                            {enterprise.name}
+                            {enterprise.website ? (
+                              <a
+                                href={enterprise.website}
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                style={{ color: 'inherit', textDecoration: 'none' }}
+                              >
+                                {enterprise.name}
+                              </a>
+                            ) : (
+                              enterprise.name
+                            )}
                           </h3>
                         </div>
                       </div>
@@ -2315,6 +2344,22 @@ export const Home = () => {
                           <i className="ti ti-briefcase" />
                           <span><strong>{currentLang === 'en' ? 'Sectors:' : 'Lĩnh vực cốt lõi:'}</strong> {currentLang === 'en' ? enterprise.sectorsEn : enterprise.sectors}</span>
                         </div>
+                        {enterprise.website && (
+                          <div className="daklak-enterprise-meta-item">
+                            <i className="ti ti-world" />
+                            <span>
+                              <strong>Website:</strong>{' '}
+                              <a
+                                href={enterprise.website}
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                style={{ color: '#A84524', fontWeight: 700, textDecoration: 'underline' }}
+                              >
+                                {enterprise.website.replace(/^https?:\/\//, '').replace(/\/$/, '')}
+                              </a>
+                            </span>
+                          </div>
+                        )}
                       </div>
 
                       <p className="daklak-enterprise-desc">
@@ -3691,14 +3736,32 @@ export const Home = () => {
                         maxWidth: `${100 / partnerVisibleCount}%`
                       }}
                     >
-                      <div className="daklak-partner-item" title={pt.name}>
-                        <img
-                          src={pt.logo}
-                          alt={pt.name}
-                          className="daklak-partner-logo"
-                          onError={(e) => { e.target.style.display = 'none'; }}
-                        />
-                      </div>
+                      {pt.website ? (
+                        <a
+                          href={pt.website}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="daklak-partner-item"
+                          title={pt.name}
+                          style={{ textDecoration: 'none' }}
+                        >
+                          <img
+                            src={pt.logo}
+                            alt={pt.name}
+                            className="daklak-partner-logo"
+                            onError={(e) => { e.target.style.display = 'none'; }}
+                          />
+                        </a>
+                      ) : (
+                        <div className="daklak-partner-item" title={pt.name}>
+                          <img
+                            src={pt.logo}
+                            alt={pt.name}
+                            className="daklak-partner-logo"
+                            onError={(e) => { e.target.style.display = 'none'; }}
+                          />
+                        </div>
+                      )}
                     </div>
                   ))}
                 </div>
